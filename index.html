@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'">
+<meta name="description" content="Explore every Android app by TISTON Technologies and get them on Google Play.">
+<meta name="theme-color" content="#07103A">
+<title>TISTON Apps</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="brand" href="#/"><img src="icons/icon-192.png" alt=""><span><b>TISTON Apps</b><small>by TISTON Technologies</small></span></a>
+    <input id="q" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off">
+  </div>
+</header>
+<main id="view"><p class="msg">Loading apps…</p></main>
+<footer>
+  <p>More apps by <b>TISTON Technologies</b>. Every download opens Google Play.</p>
+  <p><a href="mailto:intor.kol@gmail.com?subject=TISTON%20Apps">Contact</a><a href="privacy.html">Privacy Policy</a></p>
+</footer>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>

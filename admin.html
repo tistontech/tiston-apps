@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TISTON Apps Admin</title>
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<header><div class="bar"><a class="brand" href="./"><img src="icons/icon-192.png" alt=""><span><b>Admin</b><small>TISTON Apps</small></span></a></div></header>
+<main>
+  <section id="login" class="panel">
+    <h2>Connect to GitHub</h2>
+    <p class="hint">Only you can publish, because only you have the token.</p>
+    <form id="loginForm">
+      <label>GitHub username<input id="owner" required autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <label>Repository name<input id="repo" required autocapitalize="off" autocomplete="off" spellcheck="false"></label>
+      <label>Access token<input id="token" type="password" required autocomplete="off"></label>
+      <label class="check"><input id="remember" type="checkbox"> Remember on this device</label>
+      <button class="get" type="submit">Connect</button>
+    </form>
+  </section>
+
+  <section id="listView" hidden>
+    <button type="button" class="get wide" id="add">+ Add new app</button>
+    <p id="missing" class="hint"></p>
+    <div id="list"></div>
+    <div class="row">
+      <button type="button" class="share" id="backup">Download backup</button>
+      <button type="button" class="share" id="logout">Disconnect</button>
+    </div>
+  </section>
+
+  <section id="editView" class="panel" hidden>
+    <h2 id="editTitle">Add new app</h2>
+    <form id="editForm" novalidate>
+      <label>Google Play link<input id="fPlay" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://play.google.com/store/apps/details?id=…"><small>Leave empty to show "Coming Soon".</small></label>
+      <label>App name *<input id="fName" maxlength="50"></label>
+      <label>Logo *<input id="fLogo" type="file" accept="image/*"><small>A square image works best.</small></label>
+      <img id="logoPreview" alt="Logo preview" hidden>
+      <label>Short description *<input id="fShort" maxlength="80"><small><span id="nShort">0</span>/80</small></label>
+      <label>Full description *<textarea id="fFull" rows="9" maxlength="4000"></textarea><small><span id="nFull">0</span>/4000</small></label>
+      <label>Size in MB<input id="fSize" inputmode="decimal" placeholder="12.5"></label>
+      <label>Version<input id="fVersion" placeholder="1.0.0"></label>
+      <label>Category *<input id="fCategory" list="cats" autocomplete="off"><datalist id="cats"></datalist></label>
+      <label>Features, one per line<textarea id="fFeatures" rows="5"></textarea></label>
+      <label>Screenshots<input id="fShots" type="file" accept="image/*" multiple><small>Optional. New ones are added to the ones below.</small></label>
+      <div id="shotList"></div>
+      <p id="formError" class="error" role="alert"></p>
+      <button class="get wide" type="submit">Save</button>
+      <button class="share" type="button" id="cancel">Cancel</button>
+      <button class="share danger" type="button" id="remove">Delete this app</button>
+    </form>
+  </section>
+  <p id="status" role="status"></p>
+</main>
+<div id="publishBar" hidden><span id="changes"></span><button type="button" class="get" id="publish">Publish</button></div>
+<script src="admin.js"></script>
+</body>
+</html>
