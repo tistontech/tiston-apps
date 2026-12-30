@@ -74,7 +74,19 @@ function detail(a) {
     ${similar.length ? `<div class="more">${group('Similar apps', similar)}</div>` : ''}`;
 }
 
+function about() {
+  $('view').innerHTML = `<a class="back" href="#/">‹ All apps</a>
+    <div class="panel about">
+      <img src="icons/icon-512.png" alt="" width="96" height="96">
+      <h1>TISTON Technologies</h1>
+      <a class="contact" href="mailto:intor.kol@gmail.com?subject=TISTON%20Apps%20-%20Contact"><b>Contact Us</b><span>intor.kol@gmail.com</span></a>
+    </div>`;
+}
+
+const onHome = () => !/^#\/(app\/|about$)/.test(location.hash);
+
 function route() {
+  if (location.hash === '#/about') { about(); scrollTo(0, 0); return; }
   if (!loaded) return;
   const m = location.hash.match(/^#\/app\/(.+)$/);
   let id = '';
@@ -93,7 +105,7 @@ async function load(url = 'apps.json') {
     if (raw === lastRaw) return;
     data = JSON.parse(raw);
     lastRaw = raw;
-    if (loaded && !location.hash.startsWith('#/app/')) homeScroll = scrollY;
+    if (loaded && onHome()) homeScroll = scrollY;
     loaded = true;
     route();
   } catch {
@@ -119,7 +131,8 @@ document.addEventListener('click', async e => {
     return;
   }
   if (e.target.closest('[data-retry]')) return refresh();
-  if (e.target.closest('.card h3 a')) { if (!location.hash.startsWith('#/app/')) homeScroll = scrollY; return; }
+  if (e.target.closest('.card h3 a')) { if (onHome()) homeScroll = scrollY; return; }
+  if (e.target.closest('footer a[href="#/about"]') && onHome()) homeScroll = scrollY;
   const sh = e.target.closest('[data-share]');
   if (sh) {
     const a = data.apps.find(x => x.id === sh.dataset.share);
@@ -133,9 +146,10 @@ document.addEventListener('click', async e => {
 });
 $('q').addEventListener('input', () => {
   homeScroll = 0;
-  if (location.hash.startsWith('#/app/')) location.hash = '#/'; else if (loaded) home();
+  if (!onHome()) location.hash = '#/'; else if (loaded) home();
 });
 addEventListener('hashchange', route);
+if (location.hash === '#/about') route();
 // In the Android app the saved list shows first, then this asks for the online list.
 const refresh = () => load(IN_APP ? 'apps.json?fresh=1' : 'apps.json');
 // Check for new apps whenever the user returns to the app.

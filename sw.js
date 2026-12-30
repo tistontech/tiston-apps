@@ -1,8 +1,8 @@
 'use strict';
 // Network first: new apps show at once when online, the saved copy is used offline.
 const PREFIX = 'tiston-apps-';
-const CACHE = PREFIX + 'v1';
-const CORE = ['./', 'app.css', 'app.js', 'apps.json', 'manifest.webmanifest', 'icons/icon-192.png'];
+const CACHE = PREFIX + 'v2';
+const CORE = ['./', 'app.css', 'app.js', 'apps.json', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil((async () => {
